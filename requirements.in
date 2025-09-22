@@ -1,0 +1,5 @@
+daphne
+ddtrace
+django
+gevent
+httpx
