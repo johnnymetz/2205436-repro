@@ -40,7 +40,7 @@ MIDDLEWARE = [
 ROOT_URLCONF = "bug_repro.urls"
 
 WSGI_APPLICATION = "bug_repro.wsgi.application"
-ASGI_APPLICATION = "mysite.asgi.application"
+ASGI_APPLICATION = "bug_repro.asgi.application"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

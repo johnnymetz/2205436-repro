@@ -15,7 +15,7 @@ pip install -r requirements.txt
 Run the Django server with AppSec enabled:
 
 ```bash
-DD_APPSEC_ENABLED=True ddtrace-run daphne mysite.asgi:application
+DD_APPSEC_ENABLED=True ddtrace-run daphne bug_repro.asgi:application
 ```
 
 Hit the stream endpoint:
@@ -27,12 +27,12 @@ curl http://localhost:8000/stream/
 Notice the response hangs and the following error in the server logs:
 
 ```
-2025-09-21 22:13:33,968 ERROR    Exception in callback TaskGroup._spawn.<locals>.task_done(<Task finishe...> result=None>) at /Users/johnnymetz/Documents/mysite/venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py:794
-handle: <Handle TaskGroup._spawn.<locals>.task_done(<Task finishe...> result=None>) at /Users/johnnymetz/Documents/mysite/venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py:794>
+2025-09-21 22:13:33,968 ERROR    Exception in callback TaskGroup._spawn.<locals>.task_done(<Task finishe...> result=None>) at /Users/johnnymetz/Documents/bug_repro/venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py:794
+handle: <Handle TaskGroup._spawn.<locals>.task_done(<Task finishe...> result=None>) at /Users/johnnymetz/Documents/bug_repro/venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py:794>
 Traceback (most recent call last):
   File "/opt/homebrew/Cellar/python@3.11/3.11.13/Frameworks/Python.framework/Versions/3.11/lib/python3.11/asyncio/events.py", line 84, in _run
     self._context.run(self._callback, *self._args)
-  File "/Users/johnnymetz/Documents/mysite/venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 804, in task_done
+  File "/Users/johnnymetz/Documents/bug_repro/venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 804, in task_done
     self._on_completed_fut.set_result(None)
 asyncio.exceptions.InvalidStateError: invalid state
 ```
